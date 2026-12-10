@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232617-8FF6-DiameterBoundForGraphsWithWellCoveredPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected simple graph such that $G^d$ is well-covered for every integer $d\\ge 1$. Must $\\operatorname{diam}(G)\\le 3$?",
+          "title": "Diameter bound for graphs with well-covered powers",
+          "value": "The question asks whether requiring every positive power to be well-covered imposes a universal diameter bound. The Cartesian product construction gives examples of arbitrarily large diameter."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限连通简单图，且对每个整数 $d\\ge 1$，$G^d$ 都是良覆盖图。是否必有 $\\operatorname{diam}(G)\\le 3$？",
+          "title": "所有正整数次幂均为良覆盖图的图的直径上界",
+          "value": "本问考察每个正整数次幂都是良覆盖图的条件，是否会给图的直径施加统一上界。笛卡尔积构造给出了直径任意大的例子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "My Hanh Pham",
+          "Thanh Vu"
+        ],
+        "locator": "arXiv:2610.09300v1, Question 3.9, first subquestion, p. 10",
+        "path": "README.md",
+        "prior_credit": "My Hanh Pham and Thanh Vu posed the question. The Trureturing development gives a counterexample using a Cartesian product with a clique.",
+        "revision": "5127fc6ae4bfb77613f2e41d6b0ab333e9d8e932",
+        "sha256": "fbddcc19865b65b85ebc712343ad94cf058ef993596bdcd6fdaa53038bf7bdf5"
+      },
+      "state": "preparing",
+      "target_digest": "fa5beadac965b8536901b72efbe66fc3e05bb44d0a129da59774562794c4f4c5"
+    }
+  }
 }
