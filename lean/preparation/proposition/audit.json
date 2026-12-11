@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness excludes an empty vertex type. A singleton graph is permitted and its diameter is zero.",
+      "clause": "finite-connected-simple-graph",
+      "conclusion": "Connectedness is part of the antecedent, and the diameter bound is asserted for graphs satisfying the whole antecedent.",
+      "definitions": "SimpleGraph is undirected and loopless, and Connected entails nonemptiness and finite paths between all vertex pairs.",
+      "dependencies": "Mathlib SimpleGraph supplies symmetric loopless adjacency and the connectedness predicate. Fintype supplies finite enumeration.",
+      "hypotheses": "Definition 2.1 sets the finite vertex convention, and the opening line of Question 3.9 requires the simple graph to be connected.",
+      "nonvacuity": "Example 3.8 supplies the seven-cycle as a connected finite simple graph whose positive powers are well-covered.",
+      "quantifiers": "The target quantifies over every finite vertex type and each simple graph on that type with the usual decidability instances.",
+      "scope_and_credit": "Pham and Vu posed Question 3.9. The true-twin reduction before it gives context, and the first question is phrased for simple connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent one is included. Zero is outside the quantifier guard, and exponents above the diameter are included.",
+      "clause": "all-positive-integer-powers",
+      "conclusion": "The bound on the original graph is conditional on well-coveredness simultaneously at every positive exponent.",
+      "definitions": "The power uses a shortest-path threshold on the original graph, and the well-covered condition is required at each exponent.",
+      "dependencies": "Natural-number order encodes the exponent guard. The following local definitions implement the power and its well-covered test.",
+      "hypotheses": "The assertion about all positive powers is the second conjunct of the hypothesis together with connectedness.",
+      "nonvacuity": "The guard admits one and every larger natural number. Example 3.8 identifies a graph for which the whole condition holds.",
+      "quantifiers": "The exponent is universally quantified for each fixed graph. A natural number at least one represents every positive integer.",
+      "scope_and_credit": "The universal positive exponent condition occurs in the original first question and uses the power defined by Pham and Vu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinctness conjunct excludes loops despite zero self-distance. Equality with the distance threshold creates a power edge.",
+      "clause": "power-adjacency",
+      "conclusion": "This relation supplies both the independence test on members and the neighbor witness test on excluded vertices.",
+      "definitions": "Definition 2.2 makes distinct endpoints adjacent in the power exactly when their shortest-path distance in the original graph is at most the exponent.",
+      "dependencies": "Mathlib graph distance is used under connectedness, and the relation uses ordinary inequality and natural-number order.",
+      "hypotheses": "Connectedness ensures these distances are shortest-path lengths between reachable vertices. The enclosing guard restricts the exponent to positive values.",
+      "nonvacuity": "For distinct vertices joined by an original edge, their distance is one and the relation holds at every admitted exponent.",
+      "quantifiers": "For this exponent the relation applies to any two vertices of the original type, which also serves as the power vertex set.",
+      "scope_and_credit": "This is Definition 2.2 on page 3 of Pham and Vu, applied to the power graphs assumed in the first subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a singleton, its unique maximal independent set contains the vertex. In a complete graph every maximal independent set is a singleton.",
+      "clause": "well-coveredness-by-maximal-independent-sets",
+      "conclusion": "The equal cardinality of all maximal independent sets expresses the required equal size of all minimal vertex covers at that power.",
+      "definitions": "Pairwise nonadjacency makes the set independent. The neighbor witness for every outside vertex prevents any independent one-vertex extension, characterizing inclusion maximality.",
+      "dependencies": "Finset represents every subset of the finite vertex type. Symmetric power adjacency makes the outside vertex witness an obstruction to extension.",
+      "hypotheses": "The equivalence in Definition 2.3 follows from complementation. On a finite vertex set the sizes of a set and its complement add to the fixed vertex count.",
+      "nonvacuity": "Every finite graph has a maximal independent set, obtained by extending an independent set while a legal vertex addition exists.",
+      "quantifiers": "For each exponent, every pair of finite vertex subsets satisfying the maximal independence predicate is compared for cardinality.",
+      "scope_and_credit": "Complementation and the vertex-cover definition are both stated by Pham and Vu in Definition 2.3 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diameter equal to three satisfies the bound. Diameter four is the smallest integer diameter that violates this inequality.",
+      "clause": "diameter-upper-bound",
+      "conclusion": "The proposition asserts diameter at most three. The fixed declaration establishes the negation of that proposition.",
+      "definitions": "Definition 2.2 defines diameter as the maximum shortest-path distance between two vertices of the connected graph.",
+      "dependencies": "Mathlib graph diameter is finite under connectedness and agrees with the maximum distance on this finite vertex set.",
+      "hypotheses": "The bound uses the same connected graph whose positive powers satisfy the well-coveredness condition.",
+      "nonvacuity": "The seven-cycle reaches the value three and satisfies the assumptions. The fixed Cartesian product satisfies them with diameter four.",
+      "quantifiers": "For each finite connected simple graph satisfying the power hypothesis, the queried mathematical assertion bounds its diameter.",
+      "scope_and_credit": "Pham and Vu ask this bound in the first subquestion on page 10. Trureturing gives the refutation in Blueprint Theorem 1.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the only vertex pair consists of the vertex and itself, and its distance and diameter are zero.",
+      "clause": "diameter-of-the-original-graph",
+      "conclusion": "The diameter in the result is the diameter of the original graph whose powers meet the hypothesis.",
+      "definitions": "The distances are shortest-path lengths in the original graph, so its diameter is the maximum of those lengths.",
+      "dependencies": "The frozen target uses Mathlib SimpleGraph.diam on the original graph together with the same connectedness hypothesis.",
+      "hypotheses": "Finiteness makes the collection of distances finite, and connectedness ensures that the collection is nonempty and all its distances are finite.",
+      "nonvacuity": "Every nonempty finite connected graph has a pair realizing the maximum, including the one available pair in the singleton case.",
+      "quantifiers": "The maximum is over pairs of vertices of the graph already bound in the universal statement.",
+      "scope_and_credit": "Definition 2.2 supplies this interpretation of diameter, and Question 3.9 uses it to state the first subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8479705922edc73364b9a264d1b417ce7bf2c6ef9e2932a5383b45b68ee3eb3",
+  "repository": "lean4human/L4H-20261210-232617-8FF6-DiameterBoundForGraphsWithWellCoveredPowers",
+  "reviewer_operation": "site-review-W7-xFatbp2EGvDH59kvVog9Ks2m6Ca8FI3dys7LqQoc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first subquestion of Question 3.9 on page 10 and Definitions 2.1 through 2.3 on page 3 of the fixed Pham and Vu preprint account for the finite simple connected graph, the universal positive-power hypothesis, the original vertex set and distance threshold, well-coveredness, and the asserted diameter bound. The introduction to the question discusses reducing true twins, and the subsequent independently posed finiteness question explicitly adds their exclusion and diameter exactly three. Problem 1.1 asks for a broader classification. This audit covers all mathematical clauses of the first subquestion and records its original authors. The fixed Trureturing declaration concerns its refutation.",
+  "source_digest": "fbddcc19865b65b85ebc712343ad94cf058ef993596bdcd6fdaa53038bf7bdf5",
+  "target_id": "proposition"
+}
