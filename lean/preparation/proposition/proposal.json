@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected simple graph",
+      "id": "finite-connected-simple-graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (G.Connected ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G^d$ is well-covered for every integer $d\\ge 1$",
+      "id": "all-positive-integer-powers",
+      "lean_fragment": "∀ d : ℕ, 1 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $d\\ge 1$, the power $G^d$ has vertex set $V(G)$, with distinct vertices $u,v$ adjacent exactly when their distance in $G$ is at most $d$.",
+      "id": "power-adjacency",
+      "lean_fragment": "let powerAdj : V → V → Prop := fun u v => u ≠ v ∧ G.dist u v ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is well-covered if all inclusion-minimal vertex covers have the same cardinality. By taking complements, this is equivalent to all inclusion-maximal independent sets having the same cardinality.",
+      "id": "well-coveredness-by-maximal-independent-sets",
+      "lean_fragment": "let maximalIndependent : Finset V → Prop := fun I =>\n          (∀ u ∈ I, ∀ v ∈ I, u ≠ v → ¬ powerAdj u v) ∧\n          (∀ v ∉ I, ∃ u ∈ I, powerAdj v u)\n        ∀ I J : Finset V, maximalIndependent I → maximalIndependent J → I.card = J.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\operatorname{diam}(G)\\le 3$?",
+      "id": "diameter-upper-bound",
+      "lean_fragment": "G.diam ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diameter is the maximum of the distances between vertices of $G$.",
+      "id": "diameter-of-the-original-graph",
+      "lean_fragment": "G.diam ≤ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5127fc6ae4bfb77613f2e41d6b0ab333e9d8e932",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the first subquestion using shortest-path distances and equal cardinalities of inclusion-maximal independent sets. The fixed Trureturing refutation gives a connected graph of diameter four by taking the Cartesian product of a seven-cycle and a complete graph on eight vertices.",
+      "credit": "My Hanh Pham and Thanh Vu posed Question 3.9 in their October 2026 preprint. Trureturing formalized the counterexample in Theorem 1.12 of its blueprint Well-covered powers with unbounded diameter.",
+      "motivation": "The question asks whether well-coveredness of every positive integer power restricts the diameter of a finite connected simple graph to at most three.",
+      "statement": "Let $G$ be a finite connected simple graph such that $G^d$ is well-covered for every integer $d\\ge 1$. Must $\\operatorname{diam}(G)\\le 3$?",
+      "title": "Diameter bound for graphs with well-covered powers"
+    },
+    "zh": {
+      "contribution": "Lean 命题用最短路距离和按包含关系极大的独立集等势表述第一问。Trureturing 的固定版本将七环与八个顶点的完全图作笛卡尔积，得到满足全部假设且直径为四的反例。",
+      "credit": "My Hanh Pham 与 Thanh Vu 在二〇二六年十月的预印本中提出问题三点九。Trureturing 在其良覆盖幂无界直径蓝图的定理一点一二中形式化了第一问的反例。",
+      "motivation": "这个问题考察有限连通简单图的每个正整数次幂均为良覆盖图时，原图的直径是否必定至多为三。",
+      "statement": "设 $G$ 是有限连通简单图，且对每个整数 $d\\ge 1$，$G^d$ 都是良覆盖图。是否必有 $\\operatorname{diam}(G)\\le 3$？",
+      "title": "所有正整数次幂均为良覆盖图的图的直径上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232617-8FF6-DiameterBoundForGraphsWithWellCoveredPowers",
+  "review_scope": {
+    "boundary_cases": "The least exponent is one. Equal endpoints are excluded from power adjacency. A single-vertex graph has diameter zero. For exponents at least the diameter, every distinct vertex pair becomes adjacent.",
+    "correspondence": {
+      "conclusion": "The conclusion is the non-strict upper bound of three on the diameter of the original graph. The separate fixed declaration proves the negation of this asserted bound under the given hypotheses.",
+      "correspondence": "Finite subsets represent all vertex subsets. Pairwise independence together with an adjacent witness for every excluded vertex characterizes inclusion-maximal independence, and the universal pair comparison expresses equal size.",
+      "definitions": "Definitions 2.2 and 2.3 on page 3 use shortest-path distance, the original vertex set for powers, and equicardinality of inclusion-minimal vertex covers. Complementation transfers the cardinality condition to inclusion-maximal independent sets.",
+      "hypotheses": "Lean quantifies over finite vertex types and simple graphs. The antecedent requires connectedness and well-coveredness for every natural exponent at least one.",
+      "reviewer": "site-review-W7-xFatbp2EGvDH59kvVog9Ks2m6Ca8FI3dys7LqQoc",
+      "scope": "The target is the first subquestion asked by My Hanh Pham and Thanh Vu. The preceding true-twin discussion motivates a reduction. The separately phrased second subquestion concerns finiteness at diameter exactly three and expressly excludes true twins.",
+      "source_statement": "Question 3.9 on page 10 of the first arXiv version asks whether a simple connected graph with every positive power well-covered has diameter at most three. Definition 2.1 supplies the finite vertex convention."
+    },
+    "dependencies": "The frozen target uses Mathlib simple graphs, connectedness, shortest-path distances, finite sets and graph diameter. The separate upstream negation is cited in the proof submission.",
+    "domains": "The graph has a finite vertex set and undirected loopless adjacency. A connected instance has a nonempty vertex set. Classical decidability supplies the equality and adjacency instances for arbitrary finite graphs.",
+    "nonvacuity": "For every power of a finite graph an inclusion-maximal independent set exists. The seven-cycle in Example 3.8 satisfies the antecedent, and the fixed upstream example satisfies it with diameter four.",
+    "preparer": "site-publication-5127fc6ae4bfb77613f2e41d6b0ab333e9d8e932",
+    "reviewer": "site-review-W7-xFatbp2EGvDH59kvVog9Ks2m6Ca8FI3dys7LqQoc",
+    "source_sha256": "fbddcc19865b65b85ebc712343ad94cf058ef993596bdcd6fdaa53038bf7bdf5",
+    "target_digest": "fa5beadac965b8536901b72efbe66fc3e05bb44d0a129da59774562794c4f4c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "My Hanh Pham",
+      "Thanh Vu"
+    ],
+    "locator": "arXiv:2610.09300v1, Question 3.9, first subquestion, p. 10",
+    "path": "README.md",
+    "prior_credit": "My Hanh Pham and Thanh Vu posed the question. The Trureturing development gives a counterexample using a Cartesian product with a clique.",
+    "revision": "5127fc6ae4bfb77613f2e41d6b0ab333e9d8e932",
+    "sha256": "fbddcc19865b65b85ebc712343ad94cf058ef993596bdcd6fdaa53038bf7bdf5"
+  },
+  "source_digest": "fbddcc19865b65b85ebc712343ad94cf058ef993596bdcd6fdaa53038bf7bdf5",
+  "sources": {
+    "README.md": {
+      "sha256": "fbddcc19865b65b85ebc712343ad94cf058ef993596bdcd6fdaa53038bf7bdf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Diam\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (G.Connected ∧\n      ∀ d : ℕ, 1 ≤ d →\n        let powerAdj : V → V → Prop := fun u v => u ≠ v ∧ G.dist u v ≤ d\n        let maximalIndependent : Finset V → Prop := fun I =>\n          (∀ u ∈ I, ∀ v ∈ I, u ≠ v → ¬ powerAdj u v) ∧\n          (∀ v ∉ I, ∃ u ∈ I, powerAdj v u)\n        ∀ I J : Finset V, maximalIndependent I → maximalIndependent J → I.card = J.card) →\n    G.diam ≤ 3\n",
+    "state": "preparing",
+    "target_digest": "fa5beadac965b8536901b72efbe66fc3e05bb44d0a129da59774562794c4f4c5"
+  },
+  "target_id": "proposition"
+}
